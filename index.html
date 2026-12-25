@@ -312,49 +312,59 @@ nav{justify-content:flex-end;padding-block:14px}nav a:not(.flag,.call){display:n
 }
 @media(max-width:760px){.wk svg{width:96px}.k2 svg{width:56px}.fy svg{width:56px}.y2 svg{width:42px}.y3{display:none}}
 .age{display:inline-block;margin-left:.5em;font:500 14px/1.5 "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:0;white-space:nowrap}.card .age{font-size:12.5px;margin-left:.4em}.grow li li span:last-child{word-break:keep-all}
-/* 選單 */
-nav{position:absolute;z-index:8;inset:0 0 auto;display:block;padding:0}nav a,nav a:not(.flag):hover{text-decoration:none}
-nav .flag{z-index:1}
-.menu{--hem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='11'%3E%3Cpath d='M0 0h28v2c0 5-6 8-14 8S0 7 0 2Z' fill='%23cf4a12'/%3E%3Cpath d='M3 2c1 3 5 5 11 5s10-2 11-5' stroke='%23f6b64e' stroke-width='1.3' fill='none'/%3E%3C/svg%3E");position:absolute;top:0;right:var(--g);display:flex;align-items:center;padding:8px 14px 9px 16px;color:var(--ink);background:linear-gradient(#fffdf8,#f7ecdc);border-radius:0 0 4px 4px;box-shadow:0 14px 30px -14px #0009}
-.menu::after{content:"";position:absolute;left:0;right:0;top:100%;height:11px;margin-top:-1px;background:var(--hem) 0 0/28px 11px round no-repeat;background-repeat:round no-repeat}
-.menu a{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:74px;padding:5px 10px 6px;font:500 15px/1.5 "Noto Sans TC","PingFang TC",sans-serif;border-radius:18px 5px 18px 5px;white-space:nowrap;color:var(--ink)}
-.menu a .i{font-size:36px}.menu a:hover,.menu a[aria-current]{color:var(--red);background:#fbe0c8}
-.menu a:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+/* 減法：排版、留白、細線 */
+nav{position:absolute;z-index:8;inset:0 0 auto;display:block;padding:0}
+.flag{width:92px;padding:18px 11px 18px!important;border-radius:0 0 26px 5px;box-shadow:none}
+.menu{position:absolute;inset:0 0 auto;height:64px;padding:0 var(--g);display:flex;align-items:center;justify-content:flex-end;gap:clamp(20px,2.7vw,40px);color:#fff}
+.menu a,nav .menu a:not(.flag):hover{position:relative;padding:8px 0;font:500 17px/1.6 var(--serif);letter-spacing:.12em;text-decoration:none;color:inherit}
+.menu a:not(.brand,.call)::after{content:"";position:absolute;left:0;right:.12em;bottom:3px;height:2px;border-radius:2px;background:#ec8443;transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}.menu a:hover::after,.menu a[aria-current]::after{transform:none!important}
+.menu a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.menu .call{letter-spacing:.06em;padding-left:clamp(20px,2.7vw,40px);border-left:1px solid #ffffff59;line-height:1.3}
 .menu .brand{display:none}
-.menu .call{flex-direction:row;gap:8px;min-width:0;margin-left:12px;padding:12px 20px;color:#fff;background:linear-gradient(115deg,#a8390f,#d9612a);border-radius:20px 6px 20px 6px;box-shadow:inset 0 0 0 1px #ffffff59,0 8px 16px -8px #a8390f}
-.menu .call:hover{color:#fff;background:linear-gradient(115deg,#8f2f0b,#c9531f)}.menu .call .i{font-size:19px}
-.menu .bf2{position:absolute;z-index:1;left:0;bottom:-19px;width:36px;height:36px;margin-left:-18px;pointer-events:none;overflow:visible;transform:translateX(60px)}
-.stuck .menu{position:fixed;left:0;right:0;padding:5px var(--g) 6px;border-radius:0;justify-content:flex-end;box-shadow:0 12px 26px -16px #15192d99}
-.stuck .menu a:not(.brand){flex-direction:row;gap:7px;min-width:0;padding:6px 13px}.stuck .menu a .i{font-size:29px}.stuck .menu .call .i{font-size:18px}
-.stuck .menu .brand{display:flex;flex-direction:row;gap:8px;margin-right:auto;padding-left:0;font:600 21px/1.4 var(--serif);letter-spacing:.08em;background:none;color:var(--ink)}
-.menu .bf2>g{stroke:#fffaf0;stroke-width:5;paint-order:stroke;stroke-linejoin:round}
+.stuck .menu{position:fixed;height:56px;color:var(--ink);background:#faf6eff7;box-shadow:0 1px 0 var(--rule)}
+.stuck .menu .brand{display:block;margin-right:auto;font-size:20px;font-weight:600;letter-spacing:.16em}.stuck .menu .call{border-color:var(--rule);color:var(--red)}
+@media(prefers-reduced-motion:no-preference){.stuck .menu{animation:drop .3s ease-out}@keyframes drop{from{transform:translateY(-100%)}}}
+.hero{display:block;height:auto;min-height:0;max-height:none;overflow:visible}
+.hero>img{position:static;display:block;width:100%;height:clamp(460px,min(54vw,100vh - 236px),860px);object-fit:cover;object-position:50% 34%}
+.hero::after{height:110px;bottom:auto;background:linear-gradient(#15192db3,#15192d00)}
+.hero .t{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px 60px;padding-block:34px 40px}
+h1{font-size:clamp(30px,3.5vw,50px);line-height:1.42}
+.hero .in{max-width:430px;padding-left:clamp(28px,3.4vw,48px);border-left:1px solid #ffffff3d}
+.hero .in p{margin:0}.hero .nm{font:500 15px/1.6 var(--serif);letter-spacing:.2em;color:#f3b795}.hero .ly{font:500 clamp(19px,1.65vw,23px)/1.75 var(--serif);letter-spacing:.06em;margin:6px 0 18px!important}
+.hero .btns{align-items:center;gap:10px 26px}.tx{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding:3px 0;letter-spacing:.06em}.tx:hover{color:#f3b795}
+.facts{background:none;gap:0;padding-block:0;border-bottom:1px solid var(--rule)}.facts div{padding:34px 0 32px;color:var(--soft)}.facts div+div{padding-left:clamp(18px,2.6vw,38px);border-left:1px solid var(--rule)}.facts b{color:var(--ink);font-size:clamp(24px,2.3vw,32px);letter-spacing:.04em}
+.fy.y2,.fy.y3{display:none!important}
+.happy .bugs{margin-top:38px}.happy .bugs li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:0 24px;padding:26px 0}.happy .bugs li:last-child{border-bottom:1px solid var(--rule)}.bugs .ag b{display:block;color:var(--red);font:600 20px/1.7 var(--serif);white-space:nowrap}.bugs .ag .age{font-size:15px;color:var(--soft);font-weight:400}.happy .bugs h3{margin:0 0 4px}
+.more{display:block;margin-top:clamp(44px,5vw,72px)}.more li{border:0;padding:0}.more li+li,.more li:first-child,.more li:last-child{border-top:1px solid var(--rule)}.more li:last-child{border-bottom:1px solid var(--rule)}
+.more button{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.7fr) minmax(0,1.3fr) minmax(0,1.2fr) auto;gap:0 24px;align-items:center;width:100%;padding:19px 0;border:0;background:none;color:var(--ink);font:400 16px/1.7 "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:.03em;text-align:left;cursor:pointer;transition:padding .3s,color .2s}.more strong{font:600 22px/1.6 var(--serif);letter-spacing:.06em}.more button span{color:var(--soft)}.more button .g2{color:var(--red);border-bottom:1px solid}.more button:hover{padding-left:14px;color:var(--red)}
+.who{display:block;border:0;padding:0;margin-top:clamp(64px,7vw,104px)}.who h3{font-size:28px}.who ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(24px,3vw,44px);margin-top:26px}.who li{border-top:1px solid var(--ink);padding-top:14px}.who b{font-size:21px;letter-spacing:.06em;margin-bottom:4px}
+.start{display:block}.start .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px);margin-top:46px}.start .steps li{display:block;padding:20px 0 0;border-top:1px solid var(--ink)}.start .steps li::before{display:block;font:500 64px/1.15 var(--serif);color:var(--red);margin-bottom:10px}.steps h3{font-size:23px}.steps p{margin:6px 0 0;color:var(--soft)}.steps a{color:var(--red)}
+.goods{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:20px clamp(28px,4vw,64px);margin-top:clamp(72px,8vw,116px)}.goods h3{font-size:28px}.goods p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.start .goods dl{margin:0;columns:2;column-gap:clamp(28px,4vw,64px)}.start .goods dl div{break-inside:avoid;align-items:baseline;border:0;padding:8px 0}.start .goods dl div::after{content:"";order:1;flex:1;border-bottom:1px dotted #a99a85;transform:translateY(-4px)}.start .goods dd{order:2;font:600 20px/1.6 var(--serif)}
+.arrows button{border-radius:50%;width:52px;height:52px;border-color:#ffffff66;transition:background .2s}.arrows button:hover{background:var(--red);border-color:var(--red)}
+.shows ul{align-items:end}.shows time{display:flex;align-items:baseline;gap:12px;margin-top:20px;color:var(--soft)}.shows time b{font:600 30px/1.4 var(--serif);color:var(--red)}.shows h3{margin-top:2px}.shows p{margin:2px 0 0}
+.visit .tel{color:var(--ink);margin:22px 0 14px}.visit .tel:hover{color:var(--red)}
+.ft{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:28px 60px;padding-block:60px 48px}.ft b{display:block;font:600 26px/1.6 var(--serif);letter-spacing:.14em;color:#fff}.ft nav-l,.ft .fl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 28px}.ft a{color:#fff;text-decoration:none}.ft a:hover{text-decoration:underline;text-underline-offset:6px}.ft .fo a{display:block;font:500 22px/1.7 var(--serif)}.ft p{margin:0}
 .sheet{display:none}
-@media(prefers-reduced-motion:no-preference){.menu .bf2{transition:transform .55s cubic-bezier(.4,1.4,.5,1)}.menu a .i{transition:transform .25s}.menu a:hover .i{animation:hop .5s ease-in-out}@keyframes hop{35%{transform:translateY(-7px) rotate(-9deg)}70%{transform:translateY(1px) rotate(5deg)}}.stuck .menu{animation:drop .45s cubic-bezier(.2,.8,.3,1)}@keyframes drop{from{transform:translateY(-110%)}}}
-@media(max-width:1080px){.stuck .menu .brand span{display:none}.stuck .menu a:not(.brand){padding-inline:9px}.menu a{min-width:62px;padding-inline:6px}}
-@media(max-width:900px){.stuck .menu .brand{display:none}}
+@media(max-width:900px){.menu{gap:18px}.menu a,nav .menu a:not(.flag):hover{font-size:16px;letter-spacing:.06em}.stuck .menu .brand{display:none}.menu .call{padding-left:18px}
+.more button{grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:16px 0}.more strong{grid-column:1}.more .g2{grid-column:2;grid-row:1}.more .d,.more .a,.more .y{grid-column:1/-1}.more button span:empty{display:none}
+.who ul{grid-template-columns:repeat(2,minmax(0,1fr))}.goods{grid-template-columns:1fr}.ft{grid-template-columns:1fr auto}.ft .fl{grid-column:1/-1;grid-row:2;justify-content:flex-start}}
 @media(max-width:760px){
-.menu,.stuck .menu{position:absolute;left:auto;right:var(--g);top:14px;padding:0;background:none;box-shadow:none;animation:none}.menu::after,.menu .bf2,.menu a:not(.call),.stuck .menu .brand{display:none}nav a.call{display:flex!important;margin:0;padding:9px 16px!important}
-.dock{grid-template-columns:1fr 1fr 1fr 1.7fr;background:linear-gradient(#fffdf8,#f7ecdc);box-shadow:0 -10px 24px -14px #15192d80}
-.dock::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:9px;margin-bottom:-1px;transform:scaleY(-1);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='9'%3E%3Cpath d='M0 0h26v1c0 5-5 7-13 7S0 6 0 1Z' fill='%23cf4a12'/%3E%3C/svg%3E") 0 0/26px 9px;background-repeat:round no-repeat}
-.dock a,.dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:62px;padding:4px 0;border:0;border-radius:0;background:none;color:var(--ink);font:500 13px/1.5 "Noto Sans TC","PingFang TC",sans-serif;text-decoration:none;cursor:pointer}
-.dock a .i,.dock button .i{font-size:30px}.dock [aria-current],.dock [aria-expanded=true]{color:var(--red);background:#fbe0c8}
-.dock a:last-child{flex-direction:row;gap:7px;font-size:15px;border-radius:24px 0 0 0;color:#fff}.dock a:last-child .i{font-size:19px}
-.sheet:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:fixed;z-index:8;inset:auto 0 calc(62px + env(safe-area-inset-bottom,0px));padding:22px var(--g) 28px;background:linear-gradient(#fffdf8,#f4e6d2);border-radius:34px 8px 0 0;box-shadow:0 -22px 50px -14px #15192d99}
-.sheet a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 4px 12px;text-decoration:none;color:var(--ink);font:500 15px/1.5 "Noto Sans TC","PingFang TC",sans-serif;border-radius:24px 7px 24px 7px;background:var(--pt),var(--c)}.sheet a .i{font-size:46px}
-.sheet a:nth-child(3n){background:#dfe5f4}.sheet a:nth-child(3n+1){background:#fbe3b0}.sheet a:nth-child(3n+2){background:#f9cdb2}
-}
-@media(max-width:760px) and (prefers-reduced-motion:no-preference){.sheet:not([hidden]){animation:up .35s cubic-bezier(.2,.9,.3,1)}@keyframes up{from{transform:translateY(60%)}}.sheet a .i{animation:popi .45s cubic-bezier(.3,1.7,.5,1) backwards}.sheet a:nth-child(2) .i{animation-delay:.05s}.sheet a:nth-child(3) .i{animation-delay:.1s}.sheet a:nth-child(4) .i{animation-delay:.15s}.sheet a:nth-child(5) .i{animation-delay:.2s}.sheet a:nth-child(6) .i{animation-delay:.25s}@keyframes popi{from{transform:scale(.4) rotate(-20deg)}}}
+.menu,.stuck .menu{display:none}.flag{width:70px;padding:14px 9px!important}
+.hero>img{height:min(100vw,460px);object-position:47% 50%}.hero::after{display:none}
+.hero .t{grid-template-columns:1fr;padding-block:26px 38px;gap:16px}h1{font-size:clamp(28px,8.4vw,44px)}.hero .in{padding:0;border:0;max-width:none}
+.facts{grid-template-columns:1fr 1fr}.facts div{padding:22px 0 20px}.facts div+div{padding-left:0;border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--rule)}.facts div:nth-child(2n){padding-left:18px;border-left:1px solid var(--rule)}
+.happy .bugs li{grid-template-columns:1fr;gap:4px;padding:20px 0}.bugs .ag{display:flex;gap:4px 18px;flex-wrap:wrap}
+.start .steps{grid-template-columns:1fr;gap:30px}.start .steps li{display:grid;grid-template-columns:64px minmax(0,1fr);padding-top:16px}.start .steps li::before{grid-row:1/3;font-size:50px;margin:0}
+.start .goods dl{columns:1}.shows li{align-items:start;grid-template-columns:42% 1fr;grid-template-rows:auto auto 1fr}.shows li img{grid-row:1/4}.shows time{display:block;margin:0;line-height:1.5}.shows time b{display:block;font-size:26px;line-height:1.3}
+.ft{grid-template-columns:1fr;padding-block:44px 104px;gap:24px}.ft .fl{grid-row:auto}
+.dock{grid-template-columns:1fr 1fr 1fr 1.5fr;background:var(--paper)}.dock a,.dock button,.dock a:last-child{display:grid;place-items:center;min-height:54px;padding:0;border:0;border-radius:0;background:none;color:var(--ink);font:500 16px/1.5 var(--serif);letter-spacing:.08em;text-decoration:none;cursor:pointer}.dock a:last-child{background:var(--red);color:#fff}.dock [aria-current]:not(:last-child),.dock [aria-expanded=true]{color:var(--red)}
+.sheet:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 28px;position:fixed;z-index:8;inset:auto 0 calc(54px + env(safe-area-inset-bottom,0px));padding:14px var(--g) 22px;background:var(--paper);box-shadow:0 -20px 50px -20px #15192d80;border-top:1px solid var(--rule)}.sheet a{padding:15px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;font:500 19px/1.5 var(--serif);letter-spacing:.1em}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="gw" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#d9531a"/><stop offset="1" stop-color="#f6ab82"/></linearGradient>
-<symbol id="i-d" viewBox="0 0 64 64"><path d="M32 24C20 22 14 11 25 4M32 24C44 22 50 11 39 4" stroke="#252b49" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 42 27 61M35 42l12 14" stroke="#252b49" stroke-width="4" stroke-linecap="round"/><path d="M28 22h8l3 12H25Z" fill="#cf4a12"/><path d="M9 43c5-15 41-15 46 0-7 1-9 5-15 3-5 4-11 4-16 0-6 2-8-2-15-3Z" fill="#ec8443"/><circle cx="32" cy="14" r="6" fill="#252b49"/></symbol>
-<symbol id="i-c" viewBox="0 0 64 64"><path d="M7 16q0-6 8-6h36q6 0 6 6v30q0 12-12 12H13q-6 0-6-6Z" fill="#fffdf7" stroke="#252b49" stroke-width="3"/><path d="M7 25v-9q0-6 8-6h36q6 0 6 6v9Z" fill="#cf4a12"/><path d="M20 5v11M44 5v11" stroke="#252b49" stroke-width="4" stroke-linecap="round"/><rect x="14" y="31" width="9" height="8" rx="2.5" fill="#f0b64e"/><rect x="28" y="31" width="9" height="8" rx="2.5" fill="#ec8443"/><rect x="42" y="31" width="9" height="8" rx="2.5" fill="#8fa3d8"/><rect x="14" y="44" width="9" height="8" rx="2.5" fill="#252b49"/><rect x="28" y="44" width="9" height="8" rx="2.5" fill="#b7ad75"/></symbol>
-<symbol id="i-t" viewBox="0 0 64 64"><g transform="rotate(-14 32 32)"><path d="M4 18h50v9a6 6 0 0 0 0 12v9H4v-9a6 6 0 0 0 0-12Z" fill="#cf4a12"/><path d="M19 22v22" stroke="#fff3d6" stroke-width="2.5" stroke-dasharray="3 4"/></g><circle cx="42" cy="38" r="17" fill="#f6b64e" stroke="#252b49" stroke-width="3"/><path d="M48 32c-3-4-12-4-12 1 0 6 12 3 12 9 0 5-9 5-12 1M42 26v24" stroke="#252b49" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
-<symbol id="i-s" viewBox="0 0 64 64"><path d="M6 8h52v44H6Z" fill="#252b49"/><path d="M32 22l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#f6b64e"/><path d="M6 8h18c0 18-6 30-18 38ZM58 8H40c0 18 6 30 18 38Z" fill="#cf4a12"/><path d="M4 5h56v9q-7 7-14 0-7 7-14 0-7 7-14 0-7 7-14 0Z" fill="#ec8443"/><path d="M2 51h60v7H2Z" fill="#a9763f"/></symbol>
-<symbol id="i-m" viewBox="0 0 64 64"><ellipse cx="32" cy="57" rx="17" ry="5" fill="#252b49" opacity=".25"/><path d="M32 57C20 42 12 34 12 23a20 20 0 0 1 40 0c0 11-8 19-20 34Z" fill="#cf4a12"/><circle cx="32" cy="23" r="12" fill="#fffaf0"/><path d="M24 30v-8l8-7 8 7v8Z" fill="#252b49"/><path d="M30 30v-6h4v6Z" fill="#f6b64e"/></symbol>
-<symbol id="i-o" viewBox="0 0 64 64"><path d="M18 6c4-1 6 1 8 5l4 9c1 3 0 5-3 7l-4 3c3 6 7 10 13 13l3-4c2-3 4-4 7-3l9 4c4 2 6 4 5 8-2 9-9 12-17 10C24 53 11 40 7 22 5 13 9 8 18 6Z" fill="currentColor"/></symbol>
 <symbol id="i-b" viewBox="0 0 64 64"><g fill="url(#gw)"><path d="M33 38C25 27 27 8 38 3c9 6 11 23 3 31-2 2-5 3-8 4Z"/><path d="M29 40C16 40 6 29 3 17c11 1 23 10 26 23Z"/><path d="M35 41c8-5 20-2 26 9-10 4-21 1-26-9Z"/><path d="M31 43c4 6 3 13-2 18-6-6-5-14 2-18Z"/></g></symbol>
 <symbol id="i-w" viewBox="0 0 64 64"><path d="M3 51c17-5 40 4 58-5-5 12-18 14-31 14S9 59 3 51Z" fill="#7f8f42"/><circle cx="14" cy="43" r="8.5" fill="#e87a35"/><circle cx="25" cy="37" r="9" fill="#cf5a1b"/><circle cx="36" cy="40" r="9" fill="#e87a35"/><circle cx="47" cy="30" r="12" fill="#ec8443"/><path d="M43 19c-1-6-4-9-8-11M51 19c1-6 4-9 8-10" stroke="#252b49" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="34.5" cy="7.5" r="2.4" fill="#252b49"/><circle cx="59.5" cy="8.5" r="2.4" fill="#252b49"/><circle cx="44" cy="29" r="1.9" fill="#252b49"/><circle cx="52" cy="29" r="1.9" fill="#252b49"/><path d="M44.500 34c2 2.500 5 2.500 7 0" stroke="#252b49" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="i-p" viewBox="0 0 64 64"><path d="M4 9c16-5 38 4 56-3" stroke="#6b4a35" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M45 7c3 7 8 9 15 8-2-6-8-9-15-8Z" fill="#7f8f42"/><path d="M32 8v6" stroke="#252b49" stroke-width="2.4"/><path d="M32 13c13 5 17 17 14 30-2 9-8 15-14 19-6-4-12-10-14-19-3-13 1-25 14-30Z" fill="#c24d16"/><path d="M32 13c13 5 17 17 14 30-2 9-8 15-14 19 5-16 6-34 0-49Z" fill="#ec8443"/><path d="M18 31c9 5 19 5 28 0M18 41c9 5 19 5 28 0M22 51c6 3 14 3 20 0" stroke="#7f330d" stroke-width="1.9" fill="none" stroke-linecap="round"/></symbol>
@@ -363,18 +373,17 @@ nav .flag{z-index:1}
 </defs></svg>
 <nav aria-label="主選單">
 <a class="flag" href="#top"><img src="img/logo.png" width="353" height="1136" alt="飛舞空間 Flying Dance Space，Since 1988"></a>
-<div class="menu"><a class="brand" href="#top"><svg class="i" aria-hidden="true"><use href="#i-b"/></svg><span>飛舞空間</span></a><a href="#grow"><svg class="i" aria-hidden="true"><use href="#i-w"/></svg><span>班級</span></a><a href="#pro"><svg class="i" aria-hidden="true"><use href="#i-d"/></svg><span>課程</span></a><a href="#time"><svg class="i" aria-hidden="true"><use href="#i-c"/></svg><span>課表</span></a><a href="#fee"><svg class="i" aria-hidden="true"><use href="#i-t"/></svg><span>費用</span></a><a href="#stage"><svg class="i" aria-hidden="true"><use href="#i-s"/></svg><span>舞台</span></a><a href="#visit"><svg class="i" aria-hidden="true"><use href="#i-m"/></svg><span>教室位置</span></a><a class="call" href="tel:+886286711666"><svg class="i" aria-hidden="true"><use href="#i-o"/></svg><span>02-8671-1666</span></a><svg class="bf2" viewBox="0 0 64 64" aria-hidden="true"></svg></div>
+<div class="menu"><a class="brand" href="#top">飛舞空間</a><a href="#grow">班級</a><a href="#pro">課程</a><a href="#time">課表</a><a href="#fee">費用</a><a href="#stage">舞台</a><a href="#visit">教室位置</a><a class="call" href="tel:+886286711666">02-8671-1666</a></div>
 </nav>
 <header class="hero" id="top">
 <img src="img/hero.jpg" alt="十一位穿粉紅長紗裙的學生在暗紅色舞台上演出芭蕾">
 <div class="t">
 <h1><span>飛的自由又可愛，</span><span>舞的自信有活力。</span></h1>
-<div><p>專業兒童舞蹈教學體系。1988 年創立，陪孩子從第一次律動，跳到站上舞台。</p>
-<div class="btns"><a class="btn" href="#visit">預約試跳<svg class="i" aria-hidden="true"><use href="#i-b"/></svg></a><a class="btn line" href="#time">找孩子的上課時間</a></div></div>
+<div class="in"><p class="nm">專業兒童舞蹈教學體系</p><p class="ly">從三歲的第一個律動，<br>到舞台上的第一次謝幕。</p><div class="btns"><a class="btn" href="#visit">預約試跳</a><a class="tx" href="#time">找孩子的上課時間</a></div></div>
 </div>
 </header>
 <main>
-<div class="facts"><div><b>1988 年</b>創立</div><div><b>週一到週六</b>每天都有課</div><div><b>7 位老師</b>芭蕾、中國舞到熱舞</div><div><b>3 個階段</b>蟲班、蛹班、蝴蝶班</div></div>
+<div class="facts"><div><b>1988 年</b>創立至今</div><div><b>週一到週六</b>每天都有課</div><div><b>7 位老師</b>芭蕾、中國舞到熱舞</div><div><b>3 個階段</b>蟲班、蛹班、蝴蝶班</div></div>
 <section class="band belief">
 <div class="w"><img class="fly" src="img/butterfly.png" alt="">
 <blockquote><span>我們相信，</span><span>孩子在學習與成長時，</span><span>總有層層的外皮要蛻去、</span><span>化蛹、等待，</span><span>然後必然如同美麗的蝴蝶</span><span>一般展翅高飛。</span></blockquote></div>
@@ -396,8 +405,8 @@ nav .flag{z-index:1}
 <h2>從律動開始，<wbr>愛上跳舞</h2>
 <p>專為幼兒設計的蟲蟲班，全面啟發孩子身體的想像力與創造力。</p>
 <ul class="bugs">
-<li><b>蟲一班<small class="age">3-4 歲</small>　蟲二班<small class="age">4-5 歲</small></b><h3>兒童律動、創造性舞蹈</h3><span>激發模仿、想像與創造力，練習協調、平衡與節奏。</span></li>
-<li><b>蟲三班<small class="age">5-7 歲</small></b><h3>基礎芭蕾舞、基礎中國舞</h3><span>調整體態，用身韻與基本功培養自信和氣質。</span></li>
+<li><div class="ag"><b>蟲一<small class="age">3-4 歲</small></b><b>蟲二<small class="age">4-5 歲</small></b></div><div><h3>兒童律動、<wbr>創造性舞蹈</h3><span>激發模仿、想像與創造力，練習協調、平衡與節奏。</span></div></li>
+<li><div class="ag"><b>蟲三<small class="age">5-7 歲</small></b></div><div><h3>基礎芭蕾舞、<wbr>基礎中國舞</h3><span>調整體態，用身韻與基本功培養自信和氣質。</span></div></li>
 </ul>
 </div>
 </section>
@@ -409,12 +418,7 @@ nav .flag{z-index:1}
 <li><img src="img/tile-folk.jpg" alt="兩位穿紅色上衣的學生演出民俗舞" style="object-position:50% 14%"><div><h3>中國舞</h3>從基本功到身韻，練出東方的韻味</div></li>
 <li><img src="img/modern-spin.jpg" alt="舞者排成一列同時旋轉" style="object-position:36% 50%"><div><h3>現代舞</h3>蝴蝶班的專修課程</div></li>
 </ul>
-<ul class="more">
-<li><svg class="i" aria-hidden="true"><use href="#i-g"/></svg><h3>毯子功</h3><span>翻滾、跳躍的身體基本功，每週三、五、六開課</span></li>
-<li><svg class="i" aria-hidden="true"><use href="#i-g"/></svg><h3>飛簷走壁</h3><span>5 歲以上，星期一晚上，由彭主任帶領</span></li>
-<li><svg class="i" aria-hidden="true"><use href="#i-h"/></svg><h3>流行舞蹈</h3><span>分 5 歲以上、7 歲以上兩班</span></li>
-<li><svg class="i" aria-hidden="true"><use href="#i-h"/></svg><h3>熱舞</h3><span>兒童熱舞 5 歲以上，韓風熱舞 8 歲以上</span></li>
-</ul>
+<ul class="more"><li><button type="button" data-one="毯子功"><strong>毯子功</strong><span class="d">翻滾、跳躍的身體基本功</span><span class="a"></span><span class="y">週三、五、六</span><span class="g2">看時段</span></button></li><li><button type="button" data-one="飛簷走壁"><strong>飛簷走壁</strong><span class="d">由彭主任帶領</span><span class="a">5 歲以上</span><span class="y">週一</span><span class="g2">看時段</span></button></li><li><button type="button" data-one="流行舞蹈"><strong>流行舞蹈</strong><span class="d">依年齡分成兩班</span><span class="a">5 歲以上、7 歲以上</span><span class="y">週三、四、五、六</span><span class="g2">看時段</span></button></li><li><button type="button" data-one="兒童熱舞"><strong>兒童熱舞</strong><span class="d"></span><span class="a">5 歲以上</span><span class="y">週三、五</span><span class="g2">看時段</span></button></li><li><button type="button" data-one="韓風熱舞"><strong>韓風熱舞</strong><span class="d"></span><span class="a">8 歲以上</span><span class="y">週四、六</span><span class="g2">看時段</span></button></li></ul>
 <div class="who"><h3>授課老師</h3><ul id="who"></ul></div>
 </section>
 
@@ -434,11 +438,11 @@ nav .flag{z-index:1}
 </section>
 
 <section class="band start" id="start">
-<div><h2>第一次來，<wbr>怎麼開始？</h2><ol>
-<li><h3>找時段</h3><span>在<a href="#time">課表</a>點選班級，看看哪幾天方便。</span></li>
-<li><h3>打電話約試跳</h3><span>撥 02-8671-1666，告訴我們孩子的年齡和學舞經驗，由老師建議班級。</span></li>
-<li><h3>準備舞衣舞鞋</h3><span>教室就買得到，價格列在這裡。</span></li></ol></div>
-<div><h2>舞蹈用品</h2><dl><div><dt>基礎舞衣</dt><dd>600</dd></div><div><dt>童紗</dt><dd>650</dd></div><div><dt>片裙</dt><dd>300</dd></div><div><dt>舞鞋</dt><dd>300</dd></div><div><dt>舞襪</dt><dd>180</dd></div><div><dt>外套</dt><dd>400</dd></div><div><dt>水褲</dt><dd>成人 400，兒童 350</dd></div><div><dt>T 恤</dt><dd>250</dd></div><div><dt>運動褲</dt><dd>250</dd></div></dl></div>
+<h2>第一次來，<wbr>怎麼開始？</h2><ol class="steps">
+<li><h3>找時段</h3><p>在<a href="#time">課表</a>點選班級，看看哪幾天方便。</p></li>
+<li><h3>打電話約試跳</h3><p>撥 <a href="tel:+886286711666">02-8671-1666</a>，告訴我們孩子的年齡和學舞經驗，由老師建議班級。</p></li>
+<li><h3>準備舞衣舞鞋</h3><p>教室就買得到，價格列在下面。</p></li></ol>
+<div class="goods"><div><h3>舞蹈用品</h3><p>單位為新臺幣（元），教室就能購買。</p></div><dl><div><dt>基礎舞衣</dt><dd>600</dd></div><div><dt>童紗</dt><dd>650</dd></div><div><dt>片裙</dt><dd>300</dd></div><div><dt>舞鞋</dt><dd>300</dd></div><div><dt>舞襪</dt><dd>180</dd></div><div><dt>外套</dt><dd>400</dd></div><div><dt>水褲（成人）</dt><dd>400</dd></div><div><dt>水褲（兒童）</dt><dd>350</dd></div><div><dt>T 恤</dt><dd>250</dd></div><div><dt>運動褲</dt><dd>250</dd></div></dl></div>
 </section>
 
 <section class="band stage" id="stage">
@@ -455,11 +459,7 @@ nav .flag{z-index:1}
 </section>
 
 <section class="band shows" id="shows"><h2>歷年公演</h2>
-<ul>
-<li><img src="img/p2018.jpg" alt="飛舞30東西遊公演海報"><div><h3>飛舞 30 東西遊</h3><p>2018 年 9 月 8 日<br>桃園展演中心</p></div></li>
-<li><img src="img/p2017.jpg" alt="飛舞奇幻之旅公演海報"><div><h3>飛舞奇幻之旅</h3><p>2017 年 9 月 3 日<br>三峽安溪國中演藝廳</p></div></li>
-<li><img src="img/p2016.jpg" alt="飛簷走壁公演海報"><div><h3>飛簷走壁</h3><p>2016 年 9 月 3 日<br>三峽安溪國中演藝廳</p></div></li>
-</ul></section>
+<ul><li><img src="img/p2018.jpg" alt="飛舞30東西遊公演海報"><time datetime="2018-09-08"><b>2018</b>9 月 8 日</time><h3>飛舞 30 東西遊</h3><p>桃園展演中心</p></li><li><img src="img/p2017.jpg" alt="飛舞奇幻之旅公演海報"><time datetime="2017-09-03"><b>2017</b>9 月 3 日</time><h3>飛舞奇幻之旅</h3><p>三峽安溪國中演藝廳</p></li><li><img src="img/p2016.jpg" alt="飛簷走壁公演海報"><time datetime="2016-09-03"><b>2016</b>9 月 3 日</time><h3>飛簷走壁</h3><p>三峽安溪國中演藝廳</p></li></ul></section>
 
 <section class="band visit brick" id="visit">
 <div><h2>帶孩子來跳一堂</h2>
@@ -470,9 +470,9 @@ nav .flag{z-index:1}
 <img src="img/logo.png" width="353" height="1136" alt="">
 </section>
 </main>
-<footer><span>飛舞空間 Flying Dance Space</span><span>專業兒童舞蹈教學體系，Since 1988</span></footer>
-<div class="sheet" id="sheet" hidden><a href="#grow"><svg class="i" aria-hidden="true"><use href="#i-w"/></svg><span>班級</span></a><a href="#pro"><svg class="i" aria-hidden="true"><use href="#i-d"/></svg><span>課程</span></a><a href="#time"><svg class="i" aria-hidden="true"><use href="#i-c"/></svg><span>課表</span></a><a href="#fee"><svg class="i" aria-hidden="true"><use href="#i-t"/></svg><span>費用</span></a><a href="#stage"><svg class="i" aria-hidden="true"><use href="#i-s"/></svg><span>舞台</span></a><a href="#visit"><svg class="i" aria-hidden="true"><use href="#i-m"/></svg><span>教室位置</span></a></div>
-<div class="dock"><a href="#time"><svg class="i" aria-hidden="true"><use href="#i-c"/></svg>課表</a><a href="#fee"><svg class="i" aria-hidden="true"><use href="#i-t"/></svg>費用</a><button type="button" id="more" aria-expanded="false" aria-controls="sheet"><svg class="i" aria-hidden="true"><use href="#i-b"/></svg>選單</button><a href="tel:+886286711666"><svg class="i" aria-hidden="true"><use href="#i-o"/></svg>打電話預約</a></div>
+<footer class="ft"><p><b>飛舞空間</b>專業兒童舞蹈教學體系<br>Flying Dance Space，Since 1988</p><div class="fl"><a href="#grow">班級</a><a href="#pro">課程</a><a href="#time">課表</a><a href="#fee">費用</a><a href="#stage">舞台</a><a href="#visit">教室位置</a></div><p class="fo"><a href="tel:+886286711666">02-8671-1666</a>新北市三峽區龍學里學成路337號</p></footer>
+<div class="sheet" id="sheet" hidden><a href="#grow">班級</a><a href="#pro">課程</a><a href="#time">課表</a><a href="#fee">費用</a><a href="#stage">舞台</a><a href="#visit">教室位置</a></div>
+<div class="dock"><a href="#time">課表</a><a href="#fee">費用</a><button type="button" id="more" aria-expanded="false" aria-controls="sheet">選單</button><a href="tel:+886286711666">打電話預約</a></div>
 
 <script>
 {
@@ -539,17 +539,14 @@ const row=p=>{const a=p[1]/p[0];return`<div class="plan"><p><span><strong>${p[0]
 $('plans').className=x[2];$('plans').innerHTML=`<div class="one">${scene(x[2],innerWidth>760?'-360 0 960 200':'260 0 340 200','xMaxYMax slice')}<div class="cap"><strong>${x[0]}</strong><span>${x[1]}</span><em>單堂 <b>${x[3]}</b> 元</em></div></div><p class="tip">橘色條是平均每堂的價格，蝴蝶停得越前面，就越划算。</p><div class="grp${x[5].length?'':' solo'}"><h3>每週上一堂</h3>${x[4].map(row).join('')}</div>`+(x[5].length?`<div class="grp"><h3>想多上幾堂</h3>${x[5].map(row).join('')}</div>`:'')};
 $('which').addEventListener('click',e=>{const b=e.target.closest('button');if(b)plans(+b.dataset.i)});plans(0);
 document.querySelectorAll('svg.bf').forEach(e=>e.innerHTML=BF);
-document.querySelector('.hero').insertAdjacentHTML('beforeend',`<svg class="flit f1" style="right:14%;top:46%" viewBox="0 0 64 64" aria-hidden="true">${BF}</svg><svg class="flit f2" style="left:22%;top:52%" viewBox="0 0 64 64" aria-hidden="true">${BF}</svg>`);
 const see=new IntersectionObserver(a=>a.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)));document.querySelectorAll('section,header,.sc').forEach(e=>see.observe(e));
-const nav=document.querySelector('nav'),menu=nav.querySelector('.menu'),fl=menu.querySelector('.bf2'),ml=[...menu.querySelectorAll('a[href^="#"]:not(.brand)')];fl.innerHTML=BF;
-let here='';const perch=a=>{a??=ml.find(e=>e.hash==='#'+here)||ml[0];fl.style.transform=`translateX(${a.offsetLeft+a.offsetWidth/2}px)`};
-ml.forEach(a=>{a.addEventListener('mouseenter',()=>perch(a));a.addEventListener('focus',()=>perch(a))});menu.addEventListener('mouseleave',()=>perch());
-const mark=id=>{here=id;document.querySelectorAll('.menu a,.dock a').forEach(a=>a.hash==='#'+id&&id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));perch()};
-const spy=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting)mark(ml.some(m=>m.hash==='#'+e.target.id)?e.target.id:e.target.id==='happy'?'grow':'')}),{rootMargin:'-40% 0px -59% 0px'});document.querySelectorAll('section,header').forEach(e=>spy.observe(e));
-new IntersectionObserver(([e])=>{nav.classList.toggle('stuck',!e.isIntersecting);perch()}).observe(document.querySelector('.hero'));
-addEventListener('resize',()=>perch());document.fonts?.ready.then(()=>perch());
+const nav=document.querySelector('nav');
+const mark=id=>document.querySelectorAll('.menu a,.dock a').forEach(a=>id&&a.hash==='#'+id&&!a.matches('.brand')?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+const spy=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&mark({happy:'grow',start:'fee',shows:'stage',top:''}[e.target.id]??e.target.id)),{rootMargin:'-40% 0px -59% 0px'});document.querySelectorAll('section,header').forEach(e=>spy.observe(e));
+new IntersectionObserver(([e])=>nav.classList.toggle('stuck',!e.isIntersecting)).observe(document.querySelector('.hero'));
 const sheet=$('sheet'),mb=$('more');const shut=o=>{sheet.hidden=!o;mb.setAttribute('aria-expanded',o)};
 document.addEventListener('click',e=>{if(e.target.closest('#more'))shut(sheet.hidden);else if(!e.target.closest('#sheet')||e.target.closest('#sheet a'))shut(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden){shut(false);mb.focus()}});
+document.querySelectorAll('[data-one]').forEach(b=>b.addEventListener('click',()=>{sel=[b.dataset.one];hot=1;draw();$('time').scrollIntoView()}));
 const r=$('roll'),go=d=>{const f=[...r.children],p=parseFloat(getComputedStyle(r).paddingLeft),x=f.map(e=>e.offsetLeft-r.offsetLeft-p);
 let c=0;x.forEach((v,i)=>{if(v<=r.scrollLeft+8)c=i});r.scrollTo({left:x[Math.max(0,Math.min(f.length-1,c+d))],behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('prev').addEventListener('click',()=>go(-1));$('next').addEventListener('click',()=>go(1));
