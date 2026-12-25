@@ -312,23 +312,61 @@ nav{justify-content:flex-end;padding-block:14px}nav a:not(.flag,.call){display:n
 }
 @media(max-width:760px){.wk svg{width:96px}.k2 svg{width:56px}.fy svg{width:56px}.y2 svg{width:42px}.y3{display:none}}
 .age{display:inline-block;margin-left:.5em;font:500 14px/1.5 "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:0;white-space:nowrap}.card .age{font-size:12.5px;margin-left:.4em}.grow li li span:last-child{word-break:keep-all}
+/* 選單 */
+nav{position:absolute;z-index:8;inset:0 0 auto;display:block;padding:0}nav a,nav a:not(.flag):hover{text-decoration:none}
+nav .flag{z-index:1}
+.menu{--hem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='11'%3E%3Cpath d='M0 0h28v2c0 5-6 8-14 8S0 7 0 2Z' fill='%23cf4a12'/%3E%3Cpath d='M3 2c1 3 5 5 11 5s10-2 11-5' stroke='%23f6b64e' stroke-width='1.3' fill='none'/%3E%3C/svg%3E");position:absolute;top:0;right:var(--g);display:flex;align-items:center;padding:8px 14px 9px 16px;color:var(--ink);background:linear-gradient(#fffdf8,#f7ecdc);border-radius:0 0 4px 4px;box-shadow:0 14px 30px -14px #0009}
+.menu::after{content:"";position:absolute;left:0;right:0;top:100%;height:11px;margin-top:-1px;background:var(--hem) 0 0/28px 11px round no-repeat;background-repeat:round no-repeat}
+.menu a{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:74px;padding:5px 10px 6px;font:500 15px/1.5 "Noto Sans TC","PingFang TC",sans-serif;border-radius:18px 5px 18px 5px;white-space:nowrap;color:var(--ink)}
+.menu a .i{font-size:36px}.menu a:hover,.menu a[aria-current]{color:var(--red);background:#fbe0c8}
+.menu a:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.menu .brand{display:none}
+.menu .call{flex-direction:row;gap:8px;min-width:0;margin-left:12px;padding:12px 20px;color:#fff;background:linear-gradient(115deg,#a8390f,#d9612a);border-radius:20px 6px 20px 6px;box-shadow:inset 0 0 0 1px #ffffff59,0 8px 16px -8px #a8390f}
+.menu .call:hover{color:#fff;background:linear-gradient(115deg,#8f2f0b,#c9531f)}.menu .call .i{font-size:19px}
+.menu .bf2{position:absolute;z-index:1;left:0;bottom:-19px;width:36px;height:36px;margin-left:-18px;pointer-events:none;overflow:visible;transform:translateX(60px)}
+.stuck .menu{position:fixed;left:0;right:0;padding:5px var(--g) 6px;border-radius:0;justify-content:flex-end;box-shadow:0 12px 26px -16px #15192d99}
+.stuck .menu a:not(.brand){flex-direction:row;gap:7px;min-width:0;padding:6px 13px}.stuck .menu a .i{font-size:29px}.stuck .menu .call .i{font-size:18px}
+.stuck .menu .brand{display:flex;flex-direction:row;gap:8px;margin-right:auto;padding-left:0;font:600 21px/1.4 var(--serif);letter-spacing:.08em;background:none;color:var(--ink)}
+.menu .bf2>g{stroke:#fffaf0;stroke-width:5;paint-order:stroke;stroke-linejoin:round}
+.sheet{display:none}
+@media(prefers-reduced-motion:no-preference){.menu .bf2{transition:transform .55s cubic-bezier(.4,1.4,.5,1)}.menu a .i{transition:transform .25s}.menu a:hover .i{animation:hop .5s ease-in-out}@keyframes hop{35%{transform:translateY(-7px) rotate(-9deg)}70%{transform:translateY(1px) rotate(5deg)}}.stuck .menu{animation:drop .45s cubic-bezier(.2,.8,.3,1)}@keyframes drop{from{transform:translateY(-110%)}}}
+@media(max-width:1080px){.stuck .menu .brand span{display:none}.stuck .menu a:not(.brand){padding-inline:9px}.menu a{min-width:62px;padding-inline:6px}}
+@media(max-width:900px){.stuck .menu .brand{display:none}}
+@media(max-width:760px){
+.menu,.stuck .menu{position:absolute;left:auto;right:var(--g);top:14px;padding:0;background:none;box-shadow:none;animation:none}.menu::after,.menu .bf2,.menu a:not(.call),.stuck .menu .brand{display:none}nav a.call{display:flex!important;margin:0;padding:9px 16px!important}
+.dock{grid-template-columns:1fr 1fr 1fr 1.7fr;background:linear-gradient(#fffdf8,#f7ecdc);box-shadow:0 -10px 24px -14px #15192d80}
+.dock::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:9px;margin-bottom:-1px;transform:scaleY(-1);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='9'%3E%3Cpath d='M0 0h26v1c0 5-5 7-13 7S0 6 0 1Z' fill='%23cf4a12'/%3E%3C/svg%3E") 0 0/26px 9px;background-repeat:round no-repeat}
+.dock a,.dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:62px;padding:4px 0;border:0;border-radius:0;background:none;color:var(--ink);font:500 13px/1.5 "Noto Sans TC","PingFang TC",sans-serif;text-decoration:none;cursor:pointer}
+.dock a .i,.dock button .i{font-size:30px}.dock [aria-current],.dock [aria-expanded=true]{color:var(--red);background:#fbe0c8}
+.dock a:last-child{flex-direction:row;gap:7px;font-size:15px;border-radius:24px 0 0 0;color:#fff}.dock a:last-child .i{font-size:19px}
+.sheet:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:fixed;z-index:8;inset:auto 0 calc(62px + env(safe-area-inset-bottom,0px));padding:22px var(--g) 28px;background:linear-gradient(#fffdf8,#f4e6d2);border-radius:34px 8px 0 0;box-shadow:0 -22px 50px -14px #15192d99}
+.sheet a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 4px 12px;text-decoration:none;color:var(--ink);font:500 15px/1.5 "Noto Sans TC","PingFang TC",sans-serif;border-radius:24px 7px 24px 7px;background:var(--pt),var(--c)}.sheet a .i{font-size:46px}
+.sheet a:nth-child(3n){background:#dfe5f4}.sheet a:nth-child(3n+1){background:#fbe3b0}.sheet a:nth-child(3n+2){background:#f9cdb2}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){.sheet:not([hidden]){animation:up .35s cubic-bezier(.2,.9,.3,1)}@keyframes up{from{transform:translateY(60%)}}.sheet a .i{animation:popi .45s cubic-bezier(.3,1.7,.5,1) backwards}.sheet a:nth-child(2) .i{animation-delay:.05s}.sheet a:nth-child(3) .i{animation-delay:.1s}.sheet a:nth-child(4) .i{animation-delay:.15s}.sheet a:nth-child(5) .i{animation-delay:.2s}.sheet a:nth-child(6) .i{animation-delay:.25s}@keyframes popi{from{transform:scale(.4) rotate(-20deg)}}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="gw" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#d9531a"/><stop offset="1" stop-color="#f6ab82"/></linearGradient>
+<symbol id="i-d" viewBox="0 0 64 64"><path d="M32 24C20 22 14 11 25 4M32 24C44 22 50 11 39 4" stroke="#252b49" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 42 27 61M35 42l12 14" stroke="#252b49" stroke-width="4" stroke-linecap="round"/><path d="M28 22h8l3 12H25Z" fill="#cf4a12"/><path d="M9 43c5-15 41-15 46 0-7 1-9 5-15 3-5 4-11 4-16 0-6 2-8-2-15-3Z" fill="#ec8443"/><circle cx="32" cy="14" r="6" fill="#252b49"/></symbol>
+<symbol id="i-c" viewBox="0 0 64 64"><path d="M7 16q0-6 8-6h36q6 0 6 6v30q0 12-12 12H13q-6 0-6-6Z" fill="#fffdf7" stroke="#252b49" stroke-width="3"/><path d="M7 25v-9q0-6 8-6h36q6 0 6 6v9Z" fill="#cf4a12"/><path d="M20 5v11M44 5v11" stroke="#252b49" stroke-width="4" stroke-linecap="round"/><rect x="14" y="31" width="9" height="8" rx="2.5" fill="#f0b64e"/><rect x="28" y="31" width="9" height="8" rx="2.5" fill="#ec8443"/><rect x="42" y="31" width="9" height="8" rx="2.5" fill="#8fa3d8"/><rect x="14" y="44" width="9" height="8" rx="2.5" fill="#252b49"/><rect x="28" y="44" width="9" height="8" rx="2.5" fill="#b7ad75"/></symbol>
+<symbol id="i-t" viewBox="0 0 64 64"><g transform="rotate(-14 32 32)"><path d="M4 18h50v9a6 6 0 0 0 0 12v9H4v-9a6 6 0 0 0 0-12Z" fill="#cf4a12"/><path d="M19 22v22" stroke="#fff3d6" stroke-width="2.5" stroke-dasharray="3 4"/></g><circle cx="42" cy="38" r="17" fill="#f6b64e" stroke="#252b49" stroke-width="3"/><path d="M48 32c-3-4-12-4-12 1 0 6 12 3 12 9 0 5-9 5-12 1M42 26v24" stroke="#252b49" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-s" viewBox="0 0 64 64"><path d="M6 8h52v44H6Z" fill="#252b49"/><path d="M32 22l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#f6b64e"/><path d="M6 8h18c0 18-6 30-18 38ZM58 8H40c0 18 6 30 18 38Z" fill="#cf4a12"/><path d="M4 5h56v9q-7 7-14 0-7 7-14 0-7 7-14 0-7 7-14 0Z" fill="#ec8443"/><path d="M2 51h60v7H2Z" fill="#a9763f"/></symbol>
+<symbol id="i-m" viewBox="0 0 64 64"><ellipse cx="32" cy="57" rx="17" ry="5" fill="#252b49" opacity=".25"/><path d="M32 57C20 42 12 34 12 23a20 20 0 0 1 40 0c0 11-8 19-20 34Z" fill="#cf4a12"/><circle cx="32" cy="23" r="12" fill="#fffaf0"/><path d="M24 30v-8l8-7 8 7v8Z" fill="#252b49"/><path d="M30 30v-6h4v6Z" fill="#f6b64e"/></symbol>
+<symbol id="i-o" viewBox="0 0 64 64"><path d="M18 6c4-1 6 1 8 5l4 9c1 3 0 5-3 7l-4 3c3 6 7 10 13 13l3-4c2-3 4-4 7-3l9 4c4 2 6 4 5 8-2 9-9 12-17 10C24 53 11 40 7 22 5 13 9 8 18 6Z" fill="currentColor"/></symbol>
 <symbol id="i-b" viewBox="0 0 64 64"><g fill="url(#gw)"><path d="M33 38C25 27 27 8 38 3c9 6 11 23 3 31-2 2-5 3-8 4Z"/><path d="M29 40C16 40 6 29 3 17c11 1 23 10 26 23Z"/><path d="M35 41c8-5 20-2 26 9-10 4-21 1-26-9Z"/><path d="M31 43c4 6 3 13-2 18-6-6-5-14 2-18Z"/></g></symbol>
 <symbol id="i-w" viewBox="0 0 64 64"><path d="M3 51c17-5 40 4 58-5-5 12-18 14-31 14S9 59 3 51Z" fill="#7f8f42"/><circle cx="14" cy="43" r="8.5" fill="#e87a35"/><circle cx="25" cy="37" r="9" fill="#cf5a1b"/><circle cx="36" cy="40" r="9" fill="#e87a35"/><circle cx="47" cy="30" r="12" fill="#ec8443"/><path d="M43 19c-1-6-4-9-8-11M51 19c1-6 4-9 8-10" stroke="#252b49" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="34.5" cy="7.5" r="2.4" fill="#252b49"/><circle cx="59.5" cy="8.5" r="2.4" fill="#252b49"/><circle cx="44" cy="29" r="1.9" fill="#252b49"/><circle cx="52" cy="29" r="1.9" fill="#252b49"/><path d="M44.500 34c2 2.500 5 2.500 7 0" stroke="#252b49" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="i-p" viewBox="0 0 64 64"><path d="M4 9c16-5 38 4 56-3" stroke="#6b4a35" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M45 7c3 7 8 9 15 8-2-6-8-9-15-8Z" fill="#7f8f42"/><path d="M32 8v6" stroke="#252b49" stroke-width="2.4"/><path d="M32 13c13 5 17 17 14 30-2 9-8 15-14 19-6-4-12-10-14-19-3-13 1-25 14-30Z" fill="#c24d16"/><path d="M32 13c13 5 17 17 14 30-2 9-8 15-14 19 5-16 6-34 0-49Z" fill="#ec8443"/><path d="M18 31c9 5 19 5 28 0M18 41c9 5 19 5 28 0M22 51c6 3 14 3 20 0" stroke="#7f330d" stroke-width="1.9" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="i-h" viewBox="0 0 64 64"><path d="M24 47V13l31-6v33" stroke="#252b49" stroke-width="4.5" fill="none" stroke-linejoin="round"/><path d="M24 23l31-6" stroke="#252b49" stroke-width="4.5"/><ellipse cx="16" cy="49" rx="10" ry="7.5" transform="rotate(-18 16 49)" fill="#4b67b5"/><ellipse cx="47" cy="42" rx="10" ry="7.5" transform="rotate(-18 47 42)" fill="#d9531a"/><path d="M7 14c3 0 5-2 5-6 1 4 3 6 6 6-3 1-5 3-6 6 0-4-2-6-5-6Z" fill="#d9531a"/></symbol>
 <symbol id="i-g" viewBox="0 0 64 64"><path d="M2 50c10 6 50 6 60 0-2 8-6 11-10 11H12C8 61 4 58 2 50Z" fill="#a8390f"/><path d="M22 55l10-15 10 15M32 40V25M32 26L14 9M32 26L52 11" stroke="#252b49" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="46" r="5.5" fill="#ec8443"/></symbol>
 </defs></svg>
-<header class="hero" id="top">
-<img src="img/hero.jpg" alt="十一位穿粉紅長紗裙的學生在暗紅色舞台上演出芭蕾">
 <nav aria-label="主選單">
 <a class="flag" href="#top"><img src="img/logo.png" width="353" height="1136" alt="飛舞空間 Flying Dance Space，Since 1988"></a>
-<a href="#grow">班級</a><a href="#pro">課程</a><a href="#time">課表</a><a href="#fee">費用</a><a href="#stage">舞台</a><a href="#visit">教室位置</a><a class="call" href="tel:+886286711666">02-8671-1666</a>
+<div class="menu"><a class="brand" href="#top"><svg class="i" aria-hidden="true"><use href="#i-b"/></svg><span>飛舞空間</span></a><a href="#grow"><svg class="i" aria-hidden="true"><use href="#i-w"/></svg><span>班級</span></a><a href="#pro"><svg class="i" aria-hidden="true"><use href="#i-d"/></svg><span>課程</span></a><a href="#time"><svg class="i" aria-hidden="true"><use href="#i-c"/></svg><span>課表</span></a><a href="#fee"><svg class="i" aria-hidden="true"><use href="#i-t"/></svg><span>費用</span></a><a href="#stage"><svg class="i" aria-hidden="true"><use href="#i-s"/></svg><span>舞台</span></a><a href="#visit"><svg class="i" aria-hidden="true"><use href="#i-m"/></svg><span>教室位置</span></a><a class="call" href="tel:+886286711666"><svg class="i" aria-hidden="true"><use href="#i-o"/></svg><span>02-8671-1666</span></a><svg class="bf2" viewBox="0 0 64 64" aria-hidden="true"></svg></div>
 </nav>
+<header class="hero" id="top">
+<img src="img/hero.jpg" alt="十一位穿粉紅長紗裙的學生在暗紅色舞台上演出芭蕾">
 <div class="t">
 <h1><span>飛的自由又可愛，</span><span>舞的自信有活力。</span></h1>
 <div><p>專業兒童舞蹈教學體系。1988 年創立，陪孩子從第一次律動，跳到站上舞台。</p>
@@ -433,7 +471,8 @@ nav{justify-content:flex-end;padding-block:14px}nav a:not(.flag,.call){display:n
 </section>
 </main>
 <footer><span>飛舞空間 Flying Dance Space</span><span>專業兒童舞蹈教學體系，Since 1988</span></footer>
-<div class="dock"><a href="#time">課表</a><a href="#fee">費用</a><a href="tel:+886286711666"><svg class="i" aria-hidden="true"><use href="#i-b"/></svg>打電話預約</a></div>
+<div class="sheet" id="sheet" hidden><a href="#grow"><svg class="i" aria-hidden="true"><use href="#i-w"/></svg><span>班級</span></a><a href="#pro"><svg class="i" aria-hidden="true"><use href="#i-d"/></svg><span>課程</span></a><a href="#time"><svg class="i" aria-hidden="true"><use href="#i-c"/></svg><span>課表</span></a><a href="#fee"><svg class="i" aria-hidden="true"><use href="#i-t"/></svg><span>費用</span></a><a href="#stage"><svg class="i" aria-hidden="true"><use href="#i-s"/></svg><span>舞台</span></a><a href="#visit"><svg class="i" aria-hidden="true"><use href="#i-m"/></svg><span>教室位置</span></a></div>
+<div class="dock"><a href="#time"><svg class="i" aria-hidden="true"><use href="#i-c"/></svg>課表</a><a href="#fee"><svg class="i" aria-hidden="true"><use href="#i-t"/></svg>費用</a><button type="button" id="more" aria-expanded="false" aria-controls="sheet"><svg class="i" aria-hidden="true"><use href="#i-b"/></svg>選單</button><a href="tel:+886286711666"><svg class="i" aria-hidden="true"><use href="#i-o"/></svg>打電話預約</a></div>
 
 <script>
 {
@@ -502,6 +541,15 @@ $('which').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 document.querySelectorAll('svg.bf').forEach(e=>e.innerHTML=BF);
 document.querySelector('.hero').insertAdjacentHTML('beforeend',`<svg class="flit f1" style="right:14%;top:46%" viewBox="0 0 64 64" aria-hidden="true">${BF}</svg><svg class="flit f2" style="left:22%;top:52%" viewBox="0 0 64 64" aria-hidden="true">${BF}</svg>`);
 const see=new IntersectionObserver(a=>a.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)));document.querySelectorAll('section,header,.sc').forEach(e=>see.observe(e));
+const nav=document.querySelector('nav'),menu=nav.querySelector('.menu'),fl=menu.querySelector('.bf2'),ml=[...menu.querySelectorAll('a[href^="#"]:not(.brand)')];fl.innerHTML=BF;
+let here='';const perch=a=>{a??=ml.find(e=>e.hash==='#'+here)||ml[0];fl.style.transform=`translateX(${a.offsetLeft+a.offsetWidth/2}px)`};
+ml.forEach(a=>{a.addEventListener('mouseenter',()=>perch(a));a.addEventListener('focus',()=>perch(a))});menu.addEventListener('mouseleave',()=>perch());
+const mark=id=>{here=id;document.querySelectorAll('.menu a,.dock a').forEach(a=>a.hash==='#'+id&&id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));perch()};
+const spy=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting)mark(ml.some(m=>m.hash==='#'+e.target.id)?e.target.id:e.target.id==='happy'?'grow':'')}),{rootMargin:'-40% 0px -59% 0px'});document.querySelectorAll('section,header').forEach(e=>spy.observe(e));
+new IntersectionObserver(([e])=>{nav.classList.toggle('stuck',!e.isIntersecting);perch()}).observe(document.querySelector('.hero'));
+addEventListener('resize',()=>perch());document.fonts?.ready.then(()=>perch());
+const sheet=$('sheet'),mb=$('more');const shut=o=>{sheet.hidden=!o;mb.setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{if(e.target.closest('#more'))shut(sheet.hidden);else if(!e.target.closest('#sheet')||e.target.closest('#sheet a'))shut(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden){shut(false);mb.focus()}});
 const r=$('roll'),go=d=>{const f=[...r.children],p=parseFloat(getComputedStyle(r).paddingLeft),x=f.map(e=>e.offsetLeft-r.offsetLeft-p);
 let c=0;x.forEach((v,i)=>{if(v<=r.scrollLeft+8)c=i});r.scrollTo({left:x[Math.max(0,Math.min(f.length-1,c+d))],behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('prev').addEventListener('click',()=>go(-1));$('next').addEventListener('click',()=>go(1));
