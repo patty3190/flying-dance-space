@@ -371,7 +371,7 @@ h1{font-size:clamp(30px,3.5vw,50px);line-height:1.42}
 @media(min-width:761px) and (max-width:900px){.facts div:nth-child(3){padding-left:0;border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--rule)}}
 .visit p{margin-bottom:18px}.soc{display:flex;flex-wrap:wrap;gap:8px 30px}.visit .soc{margin-bottom:32px}.soc a,.ft .fo .soc a{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:inherit;text-decoration:none;font:500 18px/1.5 var(--serif);letter-spacing:.06em}.soc a:hover{color:var(--red)}.ft .fo .soc a{font-size:16px}.ft .soc a:hover{color:#f3b795}.soc svg{width:26px;height:26px;color:var(--red)}.ft .soc svg{width:21px;height:21px;color:#f3b795}
 /* 聯絡我們 */
-.menu .call{padding:9px 20px 10px;border:0;border-radius:18px 5px 18px 5px;background:linear-gradient(115deg,#a8390f,#d2561f);color:#fff!important;font:500 16px/1.4 var(--serif);letter-spacing:.1em;cursor:pointer;transition:filter .2s}.menu .call:hover{filter:brightness(1.12)}
+.menu .call{padding:9px 20px 10px;border:0;border-radius:18px 5px 18px 5px;background:linear-gradient(115deg,#a8390f,#d2561f);color:#fff!important;font:500 16px/1.4 var(--serif);letter-spacing:.1em;cursor:pointer}
 .float{position:fixed;z-index:7;left:20px;bottom:24px;display:flex;align-items:center;flex-direction:column;gap:8px;width:62px;padding:16px 0 18px;border:0;border-radius:26px 7px 26px 7px;background:linear-gradient(115deg,#a8390f,#d2561f 70%,#e4773f);color:#fff;font:500 18px/1.5 var(--serif);letter-spacing:.1em;box-shadow:inset 0 0 0 1.5px #ffd9bf73,0 16px 30px -12px #15192db3;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(16px)}
 .float.up{opacity:1;visibility:visible;transform:none}.float svg{width:32px;height:32px}.float span{writing-mode:vertical-rl;width:1.5em;line-height:1.5;letter-spacing:.2em;margin-bottom:-.2em}.float:focus-visible,.menu .call:focus-visible,#ask a:focus-visible,#ask button:focus-visible,.soc a:focus-visible{outline:3px solid #f6b64e;outline-offset:3px}
 #ask{width:min(470px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:44px 10px 44px 10px;background:var(--paper);color:var(--ink);box-shadow:0 40px 90px -20px #000c;overflow:auto}#ask::backdrop{background:#15192db8}
@@ -379,7 +379,7 @@ html:has(#ask[open]){overflow:hidden}
 .ab{position:relative;padding:38px 36px 32px}#ask h2{font-size:32px;margin:0}#ask h2::after{content:"";display:block;width:120px;height:9px;margin-top:4px;background:var(--brush) 0/100% 100% no-repeat}#ask p{margin:12px 0 0;color:var(--soft);line-height:1.8}
 #ask .x{position:absolute;right:14px;top:14px;display:grid;place-items:center;width:46px;height:46px;border:0;background:none;color:var(--ink);cursor:pointer}#ask .x svg{width:20px;height:20px}
 #ask ul{list-style:none;margin:20px 0 0;padding:0}#ask li{border-top:1px solid var(--rule)}#ask li:last-child{border-bottom:1px solid var(--rule)}
-#ask li a{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;color:inherit;text-decoration:none}#ask i{display:grid;place-items:center;width:54px;height:54px;border-radius:20px 6px 20px 6px;color:#fff;transition:transform .25s}#ask i svg{width:30px;height:30px}#ask li a:hover i{transform:scale(1.08) rotate(-4deg)}
+#ask li a{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;color:inherit;text-decoration:none}#ask i{display:grid;place-items:center;width:54px;height:54px;border-radius:20px 6px 20px 6px;color:#fff}#ask i svg{width:30px;height:30px}
 .ln i{background:#06b04c}.te i{background:#c44a1b}.fb i{background:#1668d6}
 #ask li span{font-size:16px;line-height:1.5;color:var(--soft)}#ask li b{display:block;font:600 20px/1.45 var(--serif);color:var(--ink);letter-spacing:.04em}#ask em{font-style:normal;font-size:15px;color:var(--red);border-bottom:1px solid}
 .qr{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;align-items:center;margin-top:22px}.qr svg{display:block;width:104px;height:104px}#ask .qr p{margin:0;font-size:15px}.qr b{display:block;font:600 18px/1.6 var(--serif);color:var(--ink)}
@@ -405,7 +405,7 @@ html:has(#ask[open]){overflow:hidden}
 </defs></svg>
 <nav aria-label="主選單">
 <a class="flag" href="#top"><img src="img/logo.png" width="353" height="1136" alt="飛舞空間 Flying Dance Space，Since 1988"></a>
-<div class="menu"><a class="brand" href="#top">飛舞空間</a><a href="#grow">班級</a><a href="#pro">課程</a><a href="#time">課表</a><a href="#fee">費用</a><a href="#stage">舞台</a><a href="#visit">教室位置</a><button type="button" class="call" data-ask>聯絡我們</button></div>
+<div class="menu"><a class="brand" href="#top">飛舞空間</a><a href="#grow">班級</a><a href="#pro">課程</a><a href="#time">課表</a><a href="#fee">費用</a><a href="#stage">舞台</a><a href="#visit">教室位置</a><button type="button" class="call" data-ask>預約試上</button></div>
 </nav>
 <header class="hero" id="top">
 <img src="img/hero.jpg" alt="十一位穿粉紅長紗裙的學生在暗紅色舞台上演出芭蕾">
